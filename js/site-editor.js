@@ -899,7 +899,7 @@ function createEditorTabs() {
       : legend.includes("integração") ? "discord"
       : legend.includes("Música") ? "music"
       : legend.includes("Contador") ? "statistics"
-      : legend.includes("Efeitos") || legend.includes("Overlay") || legend.includes("Elementos do perfil") ? "effects"
+      : legend.includes("Efeitos") || legend.includes("Overlay") || legend.includes("Glow") || legend.includes("Elementos do perfil") ? "effects"
       : "appearance";
     panels.get(group).append(fieldset);
   });
