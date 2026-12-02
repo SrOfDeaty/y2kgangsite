@@ -31,6 +31,8 @@ const DEFAULT_SETTINGS = {
   cardRadius: 50,
   avatarSize: 120,
   avatarRadius: 18,
+  socialIconSize: 28,
+  socialIconColor: "#ffffff",
   socialIcons: [
     { href: "https://www.instagram.com/vinocasof/", image: "imagem_2024-03-06_162937509-removebg-preview.png", x: 0, y: 0 },
     { href: "https://open.spotify.com/user/31625fveyimletebkwekjkgmzz3y/", image: "image.png", x: 0, y: 0 },
@@ -218,6 +220,8 @@ function validateSettings(value) {
     cardRadius: Math.round(clampNumber(value.cardRadius, 0, 64, "card radius")),
     avatarSize: Math.round(clampNumber(value.avatarSize, 96, 180, "avatar size")),
     avatarRadius: Math.round(clampNumber(value.avatarRadius ?? DEFAULT_SETTINGS.avatarRadius, 0, 50, "avatar radius")),
+    socialIconSize: Math.round(clampNumber(value.socialIconSize ?? DEFAULT_SETTINGS.socialIconSize, 16, 64, "social icon size")),
+    socialIconColor: value.socialIconColor ?? DEFAULT_SETTINGS.socialIconColor,
     socialIcons: (() => {
       const icons = value.socialIcons ?? DEFAULT_SETTINGS.socialIcons;
       if (!Array.isArray(icons) || icons.length !== DEFAULT_SETTINGS.socialIcons.length) {
@@ -317,7 +321,8 @@ function validateSettings(value) {
     !isHexColor(settings.presenceBackground) ||
     !isHexColor(settings.presenceTextColor) ||
     !isHexColor(settings.presenceBorderColor) ||
-    !isHexColor(settings.textGlowColor)
+    !isHexColor(settings.textGlowColor) ||
+    !isHexColor(settings.socialIconColor)
   ) {
     throw new TypeError("Invalid color");
   }

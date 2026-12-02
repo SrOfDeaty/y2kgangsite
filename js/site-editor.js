@@ -44,6 +44,8 @@ const DEFAULT_SETTINGS = {
   cardRadius: 50,
   avatarSize: 120,
   avatarRadius: 18,
+  socialIconSize: 28,
+  socialIconColor: "#ffffff",
   socialIcons: [
     { href: "https://www.instagram.com/vinocasof/", image: "imagem_2024-03-06_162937509-removebg-preview.png", x: 0, y: 0 },
     { href: "https://open.spotify.com/user/31625fveyimletebkwekjkgmzz3y/", image: "image.png", x: 0, y: 0 },
@@ -371,13 +373,18 @@ function applySettings(settings) {
   document.querySelectorAll(".discord-presence-note").forEach((node) => {
     if (activeSettings.presenceNoteOverride) node.textContent = activeSettings.presenceNoteOverride;
   });
+  root.style.setProperty("--social-icon-size", `${activeSettings.socialIconSize}px`);
+  document.getElementById("social-icon-color")?.setAttribute("flood-color", activeSettings.socialIconColor);
   document.querySelectorAll(".social-button").forEach((button, index) => {
     const icon = activeSettings.socialIcons?.[index];
     if (!icon) return;
     const image = button.querySelector("img");
     if (icon.href) button.href = icon.href;
     else button.removeAttribute("href");
-    if (image && icon.image) image.src = resolveSocialIconImage(icon.image);
+    if (image && icon.image) {
+      image.src = resolveSocialIconImage(icon.image);
+      image.classList.toggle("social-icon--instagram-original", icon.image.replace(/^\/+/, "") === "imagem_2024-03-06_162937509-removebg-preview.png");
+    }
     button.style.setProperty("--social-icon-x", `${icon.x}px`);
     button.style.setProperty("--social-icon-y", `${icon.y}px`);
   });
@@ -505,6 +512,8 @@ function readSettings() {
     cardRadius: Number(values.get("cardRadius")),
     avatarSize: Number(values.get("avatarSize")),
     avatarRadius: Number(values.get("avatarRadius")),
+    socialIconSize: Number(values.get("socialIconSize")),
+    socialIconColor: values.get("socialIconColor"),
     socialIcons: [0, 1, 2].map((index) => {
       return {
         href: String(values.get(`socialIcon${index}Href`) || "").trim(),
@@ -583,6 +592,7 @@ function updateOutputs(settings) {
     cardRadius: `${settings.cardRadius} px`,
     avatarSize: `${settings.avatarSize} px`,
     avatarRadius: `${settings.avatarRadius} px`,
+    socialIconSize: `${settings.socialIconSize} px`,
     cardOpacity: `${Math.round(settings.cardOpacity * 100)}%`,
     entryOverlayOpacity: `${Math.round(settings.entryOverlayOpacity * 100)}%`,
     entryOverlayFadeDuration: `${settings.entryOverlayFadeDuration.toFixed(1).replace(".", ",")} s`,
