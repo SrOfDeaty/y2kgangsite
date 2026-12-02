@@ -779,6 +779,7 @@ async function handleVerification(event) {
 
 async function saveSettings(event) {
   event?.preventDefault();
+  if (!settingsForm.reportValidity()) return false;
   const saveButton = settingsForm.querySelector('[type="submit"]');
   saveButton.disabled = true;
 
@@ -803,12 +804,14 @@ async function saveSettings(event) {
     if (event) showNotice("Alterações salvas e publicadas no site.");
     return true;
   } catch (error) {
-    showNotice(
-      error?.message === "admin_access_required"
-        ? "Sua conta não está autorizada para salvar."
-        : "Não foi possível salvar. Verifique a conexão e tente novamente.",
-      true,
-    );
+    const messages = {
+      admin_access_required: "Sua sessão expirou ou sua conta não está autorizada. Entre novamente.",
+      session_required: "Sua sessão expirou. Entre novamente para salvar.",
+      invalid_settings: "Alguma configuração é inválida. Verifique os valores e links informados.",
+      site_owner_mismatch: "Esta conta não tem permissão para alterar as configurações existentes.",
+      settings_unavailable: "Não foi possível acessar as configurações no banco de dados. Tente novamente.",
+    };
+    showNotice(messages[error?.message] || "Não foi possível salvar. Verifique a conexão e tente novamente.", true);
     return false;
   } finally {
     saveButton.disabled = false;
@@ -901,6 +904,17 @@ function createEditorTabs() {
     panels.get(group).append(fieldset);
   });
   form.prepend(navigation, ...panels.values());
+
+  let handlingInvalid = false;
+  form.addEventListener("invalid", (event) => {
+    if (handlingInvalid) return;
+    handlingInvalid = true;
+    queueMicrotask(() => { handlingInvalid = false; });
+    const panel = event.target.closest('[role="tabpanel"]');
+    const tab = panel && document.getElementById(panel.getAttribute("aria-labelledby"));
+    if (tab) tab.click();
+    showNotice("Confira o campo destacado antes de salvar.", true);
+  }, true);
 }
 
 function connectFormPreview() {
