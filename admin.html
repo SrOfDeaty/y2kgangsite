@@ -17,6 +17,12 @@
     <link rel="stylesheet" href="/css/profile-showcase.css">
 </head>
 <body class="admin-page" data-admin-page="true">
+  <svg aria-hidden="true" width="0" height="0" style="position: absolute; pointer-events: none">
+    <filter id="social-icon-tint" color-interpolation-filters="sRGB">
+      <feFlood id="social-icon-color" flood-color="#ffffff" result="color"></feFlood>
+      <feComposite in="color" in2="SourceAlpha" operator="in"></feComposite>
+    </filter>
+  </svg>
   <div class="site-background-shade" aria-hidden="true"></div>
   <div class="site-effects-layer" aria-hidden="true"></div>
 
@@ -291,7 +297,10 @@
 
       <fieldset class="site-editor__group">
         <legend>Ícones sociais</legend>
-        <p class="site-editor__hint">Personalize link, imagem e posição de cada ícone. Use um endereço HTTPS ou caminho local para as imagens.</p>
+        <p class="site-editor__hint">O tamanho e a cor são aplicados igualmente aos três ícones. Personalize também o link, a imagem e a posição de cada um.</p>
+        <label for="setting-social-icon-size">Tamanho dos ícones <output data-output="socialIconSize">28 px</output></label>
+        <input id="setting-social-icon-size" name="socialIconSize" type="range" min="16" max="64" step="1">
+        <label for="setting-social-icon-color">Cor dos ícones <input id="setting-social-icon-color" name="socialIconColor" type="color"></label>
         <label for="setting-social-icon-0-href">Link do Instagram</label>
         <input id="setting-social-icon-0-href" name="socialIcon0Href" type="text" inputmode="url" placeholder="https://... ou /caminho">
         <label for="setting-social-icon-0-image">Imagem do Instagram</label>

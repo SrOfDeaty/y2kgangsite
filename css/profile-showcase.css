@@ -155,7 +155,8 @@ body:not(.admin-page) .discord-profile .badges {
   margin-top: 6px;
 }
 
-body:not(.admin-page) .discord-profile .social-buttons {
+body:not(.admin-page) .discord-profile .social-buttons,
+.admin-page .site-editor__preview-stage .discord-profile .social-buttons {
   order: 4;
   display: flex;
   align-items: center;
@@ -172,11 +173,12 @@ body:not(.admin-page) .discord-profile .social-buttons {
   display: none;
 }
 
-body:not(.admin-page) .discord-profile .social-button {
+body:not(.admin-page) .discord-profile .social-button,
+.admin-page .site-editor__preview-stage .discord-profile .social-button {
   display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
+  width: max(44px, calc(var(--social-icon-size, 28px) + 12px));
+  height: max(44px, calc(var(--social-icon-size, 28px) + 12px));
+  flex: 0 0 max(44px, calc(var(--social-icon-size, 28px) + 12px));
   place-items: center;
   border: 0;
   border-radius: 50%;
@@ -184,18 +186,25 @@ body:not(.admin-page) .discord-profile .social-button {
   transition: background-color 160ms ease, transform 160ms ease, border-color 160ms ease;
 }
 
-body:not(.admin-page) .discord-profile .social-button:hover {
+body:not(.admin-page) .discord-profile .social-button:hover,
+.admin-page .site-editor__preview-stage .discord-profile .social-button:hover {
   border-color: rgb(255 255 255 / 0.48);
   background: rgb(255 255 255 / 0.12);
-  transform: translateY(-2px);
+  transform: translate(var(--social-icon-x, 0px), calc(var(--social-icon-y, 0px) - 2px));
 }
 
-body:not(.admin-page) .discord-profile .social-button img {
+body:not(.admin-page) .discord-profile .social-button img,
+.admin-page .site-editor__preview-stage .discord-profile .social-button img {
   display: block;
-  width: 17px;
-  height: 17px;
+  width: var(--social-icon-size, 28px);
+  height: var(--social-icon-size, 28px);
   object-fit: contain;
-  filter: grayscale(1) brightness(0) invert(1);
+  filter: url(#social-icon-tint);
+}
+
+body:not(.admin-page) .discord-profile .social-button img.social-icon--instagram-original,
+.admin-page .site-editor__preview-stage .discord-profile .social-button img.social-icon--instagram-original {
+  object-fit: cover;
 }
 
 body:not(.admin-page) .discord-profile .discord-presence {
